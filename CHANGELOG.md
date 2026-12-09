@@ -1,3 +1,8 @@
+## [v0.13.1-1] - 2026-12-09
+### :construction_worker: Build System
+- [`8c6829e`](https://github.com/visibilityspots/dockerfile-baikal/commit/8c6829eef6f40247accabd5156bc0961b55fc772) - **deps**: bump baikal to 0.13.1 and alpine to 3.25 *(commit by [@visibilityspots](https://github.com/visibilityspots))*
+
+
 ## [v0.13.0-3] - 2026-11-17
 ### :construction_worker: Build System
 - [`10bb988`](https://github.com/visibilityspots/dockerfile-baikal/commit/10bb9881254cd043a829ff30e98402d667b8da2c) - rebuild for zlib 1.4-r0 (CVE-2026-4738) *(commit by [@visibilityspots](https://github.com/visibilityspots))*
@@ -80,3 +85,4 @@
 [v0.12.1-1]: https://github.com/visibilityspots/dockerfile-baikal/compare/v0.12.1...v0.12.1-1
 [v0.13.0-1]: https://github.com/visibilityspots/dockerfile-baikal/compare/v0.13.0...v0.13.0-1
 [v0.13.0-3]: https://github.com/visibilityspots/dockerfile-baikal/compare/v0.13.0-1...v0.13.0-3
+[v0.13.1-1]: https://github.com/visibilityspots/dockerfile-baikal/compare/v0.13.0-3...v0.13.1-1
