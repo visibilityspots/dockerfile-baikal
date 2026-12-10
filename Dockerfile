@@ -7,8 +7,8 @@
 # ("Europe/Paris") and as a VCALENDAR.
 FROM docker.io/library/alpine:3.25 AS builder
 
-ARG VERSION=0.13.1
-ARG SHA256=c24875733394dcf4f2f95bb18dac0e9eacc4392082e1960f08122c18304ccd56
+ARG VERSION=0.13.0
+ARG SHA256=81e74df123230e863f608d228fdd7b9a1a788f60b04d37e6973c302192e83f32
 
 ADD https://github.com/sabre-io/Baikal/releases/download/${VERSION}/baikal-${VERSION}.zip /tmp/baikal.zip
 COPY home-assistant-timezone.patch /tmp/
@@ -20,7 +20,7 @@ RUN echo "${SHA256}  /tmp/baikal.zip" | sha256sum -c - && \
 
 FROM docker.io/library/alpine:3.25
 
-ARG VERSION=0.13.1
+ARG VERSION=0.13.0
 LABEL org.opencontainers.image.title="baikal" \
       org.opencontainers.image.description="Baikal with the Home Assistant calendar-timezone fix" \
       org.opencontainers.image.version="${VERSION}" \
