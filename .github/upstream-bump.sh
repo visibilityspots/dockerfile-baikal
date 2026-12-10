@@ -8,6 +8,8 @@
 #
 #   .github/upstream-bump.sh            latest release
 #   .github/upstream-bump.sh 0.13.0     a given release (workflow test runs)
+#   .github/upstream-bump.sh --current  print the version in the repo, change nothing
+#                                        (upstream-tag.yml names the tag after it)
 #
 # The Alpine base image is not touched here: Dependabot bumps the FROM lines.
 #
@@ -20,6 +22,7 @@ gh_api() { curl -fsSL -H 'Accept: application/vnd.github+json' ${GITHUB_TOKEN:+-
 
 cur_version=$(sed -n 's/^ARG VERSION=//p' Dockerfile | head -n 1)
 [ -n "$cur_version" ] || { echo "cannot read ARG VERSION from Dockerfile" >&2; exit 2; }
+[ "${1:-}" = --current ] && { echo "$cur_version"; exit 0; }
 
 if [ -n "${1:-}" ]; then
   version=$1
