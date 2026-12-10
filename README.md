@@ -41,6 +41,13 @@ CI runs on a tag, through the shared
 A new Baikal version means updating `VERSION` and `SHA256` in the `Dockerfile`
 **and** the version string in `goss.yaml`.
 
+That bump is automated. Every day `upstream-watch` runs `.github/upstream-bump.sh`;
+when Baikal has a new release it commits the bump on a branch `upstream-bump/*`,
+runs the same build and `dgoss` test, and opens a pull request with the result.
+Merging that PR, or a Dependabot PR that bumps the Alpine base image, makes
+`upstream-tag` tag the merge commit `v<version>-<N>` and start the release.
+Closing the PR does nothing.
+
 ## Upgrading an existing install
 
 When the Baikal version changes, DAV requests redirect to `/admin/install/` until
