@@ -36,7 +36,8 @@ which stopped at Baikal 0.10.1.
 CI runs on a tag, through the shared
 [github-workflows](https://github.com/visibilityspots/github-workflows): build,
 `dgoss` test against `goss.yaml`, multi-arch push to Docker Hub
-(amd64, arm/v7, arm64), GitHub release.
+(amd64, arm/v7, arm64), GitHub release. Tags are `v<baikal version>-<N>`; `N` counts
+rebuilds of the same Baikal version (a base image bump, an `apk upgrade`).
 
 A new Baikal version means updating `VERSION` and `SHA256` in the `Dockerfile`
 **and** the version string in `goss.yaml`.
