@@ -37,7 +37,8 @@ fi
 if [ "$version" != "$cur_version" ]; then
   tmp=$(mktemp)
   trap 'rm -f "$tmp"' EXIT
-  curl -fsSL -o "$tmp" "https://github.com/sabre-io/Baikal/releases/download/${version}/baikal-${version}.zip"
+  # the release can be published before its zip is attached
+  curl -fsSL --retry 10 --retry-delay 30 --retry-all-errors -o "$tmp" "https://github.com/sabre-io/Baikal/releases/download/${version}/baikal-${version}.zip"
   sha=$(sha256sum "$tmp" | cut -d' ' -f1)
   sed -i -e "s/^ARG VERSION=.*/ARG VERSION=${version}/" -e "s/^ARG SHA256=.*/ARG SHA256=${sha}/" Dockerfile
   sed -i "s/define(\"BAIKAL_VERSION\", \"[^\"]*\");/define(\"BAIKAL_VERSION\", \"${version}\");/" goss.yaml

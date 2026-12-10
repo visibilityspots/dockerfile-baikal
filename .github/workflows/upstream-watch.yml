@@ -10,6 +10,10 @@ on:
         description: Force this Baikal version (test runs only)
         required: false
         type: string
+      expected:
+        description: Version Argus saw upstream (set by Argus)
+        required: false
+        type: string
 
 permissions:
   contents: write
@@ -22,3 +26,4 @@ jobs:
     with:
       name: baikal
       version: ${{ inputs.version }}
+      expected: ${{ inputs.expected }}
