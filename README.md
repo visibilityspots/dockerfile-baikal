@@ -42,8 +42,8 @@ rebuilds of the same Baikal version (a base image bump, an `apk upgrade`).
 A new Baikal version means updating `VERSION` and `SHA256` in the `Dockerfile`
 **and** the version string in `goss.yaml`.
 
-That bump is automated. Every day `upstream-watch` runs `.github/upstream-bump.sh`;
-when Baikal has a new release it commits the bump on a branch `upstream-bump/*`,
+That bump is automated. When Argus sees a new Baikal release it starts
+`upstream-watch`, which runs `.github/upstream-bump.sh`, commits the bump on a branch `upstream-bump/*`,
 runs the same build and `dgoss` test, and opens a pull request with the result.
 Merging that PR, or a Dependabot PR that bumps the Alpine base image, makes
 `upstream-tag` tag the merge commit `v<version>-<N>` and start the release.
