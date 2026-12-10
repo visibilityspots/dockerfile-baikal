@@ -1,3 +1,8 @@
+## [v0.13.1-2] - 2026-12-10
+### :construction_worker: Build System
+- [`d5a0ed7`](https://github.com/visibilityspots/dockerfile-baikal/commit/d5a0ed747d09212675dc3c3583488b632c33f64e) - open a tested PR for each new Baikal release *(commit by [@visibilityspots](https://github.com/visibilityspots))*
+
+
 ## [v0.13.1-1] - 2026-12-09
 ### :construction_worker: Build System
 - [`8c6829e`](https://github.com/visibilityspots/dockerfile-baikal/commit/8c6829eef6f40247accabd5156bc0961b55fc772) - **deps**: bump baikal to 0.13.1 and alpine to 3.25 *(commit by [@visibilityspots](https://github.com/visibilityspots))*
@@ -86,3 +91,4 @@
 [v0.13.0-1]: https://github.com/visibilityspots/dockerfile-baikal/compare/v0.13.0...v0.13.0-1
 [v0.13.0-3]: https://github.com/visibilityspots/dockerfile-baikal/compare/v0.13.0-1...v0.13.0-3
 [v0.13.1-1]: https://github.com/visibilityspots/dockerfile-baikal/compare/v0.13.0-3...v0.13.1-1
+[v0.13.1-2]: https://github.com/visibilityspots/dockerfile-baikal/compare/v0.13.1-1...v0.13.1-2
