@@ -49,11 +49,11 @@ http:
 
 # php-fpm must write as uid 101: the owner of existing Baikal data on the volumes.
 # nginx comes from its package at whatever uid is free, so only its existence is checked.
+# The gid is not checked: gid 101 is taken in the base image and access goes by the owner uid.
 user:
   baikal:
     exists: true
     uid: 101
-    gid: 101
     groups:
       - nginx
   nginx:
