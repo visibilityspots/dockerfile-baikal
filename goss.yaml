@@ -47,9 +47,14 @@ http:
     headers:
       - "Location: http://localhost/dav.php/admin/install/"
 
+# php-fpm must write as uid 101: the owner of existing Baikal data on the volumes.
+# nginx comes from its package at whatever uid is free, so only its existence is checked.
 user:
-  # php-fpm must write as uid 101: the owner of existing Baikal data on the volumes
   baikal:
     exists: true
     uid: 101
     gid: 101
+    groups:
+      - nginx
+  nginx:
+    exists: true
