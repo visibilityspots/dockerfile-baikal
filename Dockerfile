@@ -26,17 +26,14 @@ LABEL org.opencontainers.image.title="baikal" \
       org.opencontainers.image.version="${VERSION}" \
       org.opencontainers.image.source="https://github.com/visibilityspots/dockerfile-baikal"
 
-# apk upgrade first: the base image lags behind the Alpine repo (php84, musl, zlib fixes).
-# sqlite is the CLI, for backups from inside the container
-# baikal is created before nginx is installed: the nginx package creates its own
-# user at the next free system uid, which is now 101. php-fpm runs as baikal with
-# uid 101, the owner of the data in existing volumes, so it must claim that uid
-# first. The nginx group has to exist for that; its gid is not pinned (gid 101 is
-# already taken in the base image) because access to existing data goes through
-# the owner uid. The package then adds its user at another uid.
-RUN apk upgrade --no-cache && \
-    addgroup -S nginx && \
+# The base image lags behind the Alpine repo (php84, musl, zlib fixes), so apk upgrade runs
+# first. sqlite is the CLI, for backups from inside the container.
+# nginx group and baikal (uid 101, the owner of existing data) come before apk upgrade: the
+# busybox upgrade script adds klogd (uid 100, gid 101) and the nginx package then takes the
+# next free numbers, so created later, baikal would not get 101:101 on every build.
+RUN addgroup -S nginx && \
     adduser -S -D -H -u 101 -G nginx -h /var/www/baikal baikal && \
+    apk upgrade --no-cache && \
     apk add --no-cache \
       nginx \
       php84 \
