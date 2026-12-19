@@ -31,10 +31,10 @@ LABEL org.opencontainers.image.title="baikal" \
 # baikal is created before nginx is installed: the nginx package creates its own
 # user at the next free system uid, which is now 101. php-fpm runs as baikal with
 # uid 101, the owner of the data in existing volumes, so it must claim that uid
-# first. The nginx group has to exist for that; the package then adds its user at
-# another uid.
+# first. The nginx group has to exist for that, with gid 101 pinned (the group
+# of the existing data); the package then adds its user at another uid.
 RUN apk upgrade --no-cache && \
-    addgroup -S nginx && \
+    addgroup -S -g 101 nginx && \
     adduser -S -D -H -u 101 -G nginx -h /var/www/baikal baikal && \
     apk add --no-cache \
       nginx \
