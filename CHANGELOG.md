@@ -1,3 +1,19 @@
+## [v0.13.1-3] - 2026-12-19
+### :bug: Bug Fixes
+- [`c1f3357`](https://github.com/visibilityspots/dockerfile-baikal/commit/c1f3357cab326b33c85e7664c9cd75152ff3364e) - unbreak the build by claiming uid 101 before nginx is installed *(commit by [@visibilityspots](https://github.com/visibilityspots))*
+- [`c81dc4b`](https://github.com/visibilityspots/dockerfile-baikal/commit/c81dc4b162ba39e8c48adf2e217a9a3e0d7b01f0) - **docker**: pin the nginx group to gid 101 *(commit by [@visibilityspots](https://github.com/visibilityspots))*
+- [`98aca67`](https://github.com/visibilityspots/dockerfile-baikal/commit/98aca67b70c2997c1eb79d0eb4f29efa38373ec7) - do not pin gid 101 for the nginx group *(commit by [@visibilityspots](https://github.com/visibilityspots))*
+- [`648d813`](https://github.com/visibilityspots/dockerfile-baikal/commit/648d813df026d32ce16b319d0ce9f94af3f1ead9) - create baikal before apk upgrade so it keeps uid and gid 101 *(commit by [@visibilityspots](https://github.com/visibilityspots))*
+
+### :white_check_mark: Tests
+- [`c74362d`](https://github.com/visibilityspots/dockerfile-baikal/commit/c74362d36c87998af20f41f78d67c4870cec8345) - check the uid of baikal, not its gid *(commit by [@visibilityspots](https://github.com/visibilityspots))*
+
+### :construction_worker: Build System
+- [`a9ce207`](https://github.com/visibilityspots/dockerfile-baikal/commit/a9ce20729c7e9f02db8f69e23d832037d1a6461c) - let upstream-tag read the version from the bump script *(commit by [@visibilityspots](https://github.com/visibilityspots))*
+- [`0f6bf50`](https://github.com/visibilityspots/dockerfile-baikal/commit/0f6bf50230c9318dfedc8cccd2454ce97f4a7cd7) - **upstream-watch**: start on Argus' new-version event, no schedule *(commit by [@visibilityspots](https://github.com/visibilityspots))*
+- [`ed88e8d`](https://github.com/visibilityspots/dockerfile-baikal/commit/ed88e8d35a3b691cb58d38b0234e6f22f3fccf2f) - pass the version Argus saw to upstream-watch *(commit by [@visibilityspots](https://github.com/visibilityspots))*
+
+
 ## [v0.13.1-2] - 2026-12-10
 ### :construction_worker: Build System
 - [`d5a0ed7`](https://github.com/visibilityspots/dockerfile-baikal/commit/d5a0ed747d09212675dc3c3583488b632c33f64e) - open a tested PR for each new Baikal release *(commit by [@visibilityspots](https://github.com/visibilityspots))*
@@ -92,3 +108,4 @@
 [v0.13.0-3]: https://github.com/visibilityspots/dockerfile-baikal/compare/v0.13.0-1...v0.13.0-3
 [v0.13.1-1]: https://github.com/visibilityspots/dockerfile-baikal/compare/v0.13.0-3...v0.13.1-1
 [v0.13.1-2]: https://github.com/visibilityspots/dockerfile-baikal/compare/v0.13.1-1...v0.13.1-2
+[v0.13.1-3]: https://github.com/visibilityspots/dockerfile-baikal/compare/v0.13.1-2...v0.13.1-3
