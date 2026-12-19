@@ -26,9 +26,14 @@ LABEL org.opencontainers.image.title="baikal" \
       org.opencontainers.image.version="${VERSION}" \
       org.opencontainers.image.source="https://github.com/visibilityspots/dockerfile-baikal"
 
-# apk upgrade first: the base image lags behind the Alpine repo (php84, musl, zlib fixes).
-# sqlite is the CLI, for backups from inside the container
-RUN apk upgrade --no-cache && \
+# The base image lags behind the Alpine repo (php84, musl, zlib fixes), so apk upgrade runs
+# first. sqlite is the CLI, for backups from inside the container.
+# nginx group and baikal (uid 101, the owner of existing data) come before apk upgrade: the
+# busybox upgrade script adds klogd (uid 100, gid 101) and the nginx package then takes the
+# next free numbers, so created later, baikal would not get 101:101 on every build.
+RUN addgroup -S nginx && \
+    adduser -S -D -H -u 101 -G nginx -h /var/www/baikal baikal && \
+    apk upgrade --no-cache && \
     apk add --no-cache \
       nginx \
       php84 \
@@ -50,8 +55,6 @@ RUN apk upgrade --no-cache && \
       php84-xmlwriter \
       sqlite && \
     ln -s php84 /usr/bin/php && \
-    # php-fpm runs as uid 101, the owner of existing Baikal data; Alpine's nginx is 100
-    adduser -S -D -H -u 101 -G nginx -h /var/www/baikal baikal && \
     rm -f /etc/nginx/http.d/default.conf /etc/php84/php-fpm.d/www.conf && \
     ln -sf /dev/stdout /var/log/nginx/access.log && \
     ln -sf /dev/stderr /var/log/nginx/error.log
