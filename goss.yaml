@@ -14,6 +14,16 @@ command:
     exit-status: 0
     stdout:
       - /^PHP 8\.4\./
+  # the release zip ships an older, vulnerable twig; the builder updates it
+  twig-version:
+    exec: >-
+      php -r '
+      require "/var/www/baikal/vendor/autoload.php";
+      echo Twig\Environment::VERSION, " ", Composer\InstalledVersions::getPrettyVersion("twig/twig");
+      '
+    exit-status: 0
+    stdout:
+      - "3.32.1 v3.32.1"
   # calendar-timezone must be readable both as a plain name, which is what
   # Home Assistant and Baikal's admin store, and as an RFC 4791 VCALENDAR
   tz-both-forms:
@@ -46,6 +56,11 @@ http:
     no-follow-redirects: true
     headers:
       - "Location: http://localhost/dav.php/admin/install/"
+  # the admin pages are Twig templates: a rendered title proves Baikal works with this twig
+  http://localhost/admin/install/:
+    status: 200
+    body:
+      - "<title>Baïkal Maintenance</title>"
 
 user:
   # php-fpm must write as uid 101: the owner of existing Baikal data on the volumes
