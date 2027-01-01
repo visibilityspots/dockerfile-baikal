@@ -30,6 +30,9 @@ which stopped at Baikal 0.10.1.
   name (`Europe/Paris`, what Home Assistant and Baikal's admin store) and as the
   RFC 4791 `VCALENDAR`. When a sabre/dav update makes the patch stop applying,
   the build fails instead of silently reverting that update.
+- **A vulnerable package in the release zip is updated in the builder stage**, and
+  only that one (now `twig/twig` 3.32.1, past upstream's `~3.31.1`). Once the zip
+  ships it, the build fails so the step gets removed.
 
 ## Releasing
 
