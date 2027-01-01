@@ -1,3 +1,11 @@
+## [v0.13.1-4] - 2027-01-01
+### :bug: Bug Fixes
+- [`3e203ab`](https://github.com/visibilityspots/dockerfile-baikal/commit/3e203abdcf32f68a2a64d770089f2de5e2cf3813) - **deps**: update the vendored twig to 3.32.1 *(commit by [@visibilityspots](https://github.com/visibilityspots))*
+
+### :construction_worker: Build System
+- [`83a7893`](https://github.com/visibilityspots/dockerfile-baikal/commit/83a78930acf8d45739a0d769866f199ccbf26de0) - **upstream-watch**: pass the Gotify token for bump-PR messages *(commit by [@visibilityspots](https://github.com/visibilityspots))*
+
+
 ## [v0.13.1-3] - 2026-12-19
 ### :bug: Bug Fixes
 - [`c1f3357`](https://github.com/visibilityspots/dockerfile-baikal/commit/c1f3357cab326b33c85e7664c9cd75152ff3364e) - unbreak the build by claiming uid 101 before nginx is installed *(commit by [@visibilityspots](https://github.com/visibilityspots))*
@@ -109,3 +117,4 @@
 [v0.13.1-1]: https://github.com/visibilityspots/dockerfile-baikal/compare/v0.13.0-3...v0.13.1-1
 [v0.13.1-2]: https://github.com/visibilityspots/dockerfile-baikal/compare/v0.13.1-1...v0.13.1-2
 [v0.13.1-3]: https://github.com/visibilityspots/dockerfile-baikal/compare/v0.13.1-2...v0.13.1-3
+[v0.13.1-4]: https://github.com/visibilityspots/dockerfile-baikal/compare/v0.13.1-3...v0.13.1-4
